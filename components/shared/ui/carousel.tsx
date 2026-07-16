@@ -13,6 +13,7 @@ type CarouselProps = {
   opts?: CarouselOptions;
   plugins?: CarouselPlugin[];
   orientation?: 'horizontal' | 'vertical';
+  dir?: 'ltr' | 'rtl';
   setApi?: (api: CarouselApi) => void;
 };
 
@@ -23,6 +24,7 @@ type CarouselContextProps = {
   scrollNext: () => void;
   canScrollPrev: boolean;
   canScrollNext: boolean;
+  direction: 'ltr' | 'rtl';
 } & CarouselProps;
 
 const CarouselContext = React.createContext<CarouselContextProps | null>(null);
@@ -45,6 +47,7 @@ const Carousel = React.forwardRef<
     {
       orientation = 'horizontal',
       opts,
+      dir,
       setApi,
       plugins,
       className,
@@ -53,10 +56,16 @@ const Carousel = React.forwardRef<
     },
     ref,
   ) => {
+    const [rootNode, setRootNode] = React.useState<HTMLDivElement | null>(null);
+    const [direction, setDirection] = React.useState<'ltr' | 'rtl'>(
+      dir || 'ltr',
+    );
     const [carouselRef, api] = useEmblaCarousel(
       {
         ...opts,
         axis: orientation === 'horizontal' ? 'x' : 'y',
+        direction:
+          orientation === 'horizontal' ? direction : opts?.direction,
       },
       plugins,
     );
@@ -84,14 +93,63 @@ const Carousel = React.forwardRef<
       (event: React.KeyboardEvent<HTMLDivElement>) => {
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
-          scrollPrev();
+          if (orientation === 'horizontal' && direction === 'rtl') {
+            scrollNext();
+          } else {
+            scrollPrev();
+          }
         } else if (event.key === 'ArrowRight') {
           event.preventDefault();
-          scrollNext();
+          if (orientation === 'horizontal' && direction === 'rtl') {
+            scrollPrev();
+          } else {
+            scrollNext();
+          }
         }
       },
-      [scrollPrev, scrollNext],
+      [direction, orientation, scrollPrev, scrollNext],
     );
+
+    const setRootRef = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        setRootNode(node);
+
+        if (typeof ref === 'function') {
+          ref(node);
+        } else if (ref) {
+          ref.current = node;
+        }
+      },
+      [ref],
+    );
+
+    React.useEffect(() => {
+      if (dir) {
+        setDirection(dir);
+        return;
+      }
+
+      if (!rootNode) {
+        return;
+      }
+
+      const updateDirection = () => {
+        setDirection(
+          window.getComputedStyle(rootNode).direction === 'rtl' ? 'rtl' : 'ltr',
+        );
+      };
+      const directionElement =
+        rootNode.closest('[dir]') || document.documentElement;
+      const observer = new MutationObserver(updateDirection);
+
+      updateDirection();
+      observer.observe(directionElement, {
+        attributes: true,
+        attributeFilter: ['dir'],
+      });
+
+      return () => observer.disconnect();
+    }, [dir, rootNode]);
 
     React.useEffect(() => {
       if (!api || !setApi) {
@@ -127,14 +185,16 @@ const Carousel = React.forwardRef<
           scrollNext,
           canScrollPrev,
           canScrollNext,
+          direction,
         }}
       >
         <div
-          ref={ref}
+          ref={setRootRef}
           onKeyDownCapture={handleKeyDown}
           className={cn('relative', className)}
           role="region"
           aria-roledescription="carousel"
+          dir={dir}
           {...props}
         >
           {children}
@@ -157,7 +217,7 @@ const CarouselContent = React.forwardRef<
         ref={ref}
         className={cn(
           'flex',
-          orientation === 'horizontal' ? '-ml-4' : '-mt-4 flex-col',
+          orientation === 'horizontal' ? '-ms-4' : '-mt-4 flex-col',
           className,
         )}
         {...props}
@@ -180,7 +240,7 @@ const CarouselItem = React.forwardRef<
       aria-roledescription="slide"
       className={cn(
         'min-w-0 shrink-0 grow-0 basis-full',
-        orientation === 'horizontal' ? 'pl-4' : 'pt-4',
+        orientation === 'horizontal' ? 'ps-4' : 'pt-4',
         className,
       )}
       {...props}
@@ -193,7 +253,7 @@ const CarouselPrevious = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
 >(({ className, variant = 'outline', size = 'icon', ...props }, ref) => {
-  const { orientation, scrollPrev, canScrollPrev } = useCarousel();
+  const { orientation, direction, scrollPrev, canScrollPrev } = useCarousel();
 
   return (
     <Button
@@ -203,7 +263,7 @@ const CarouselPrevious = React.forwardRef<
       className={cn(
         'absolute  h-8 w-8 rounded-full disabled:opacity-1 disabled:text-gray-400 dark:disabled:text-gray-800',
         orientation === 'horizontal'
-          ? '-left-4 top-1/2 -translate-y-1/2'
+          ? '-start-4 top-1/2 -translate-y-1/2'
           : '-top-4 left-1/2 -translate-x-1/2 rotate-90',
         className,
       )}
@@ -211,7 +271,11 @@ const CarouselPrevious = React.forwardRef<
       onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeft className="h-4 w-4" />
+      {orientation === 'horizontal' && direction === 'rtl' ? (
+        <ArrowRight className="h-4 w-4" />
+      ) : (
+        <ArrowLeft className="h-4 w-4" />
+      )}
       <span className="sr-only">Previous slide</span>
     </Button>
   );
@@ -222,7 +286,7 @@ const CarouselNext = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button>
 >(({ className, variant = 'outline', size = 'icon', ...props }, ref) => {
-  const { orientation, scrollNext, canScrollNext } = useCarousel();
+  const { orientation, direction, scrollNext, canScrollNext } = useCarousel();
 
   return (
     <Button
@@ -232,7 +296,7 @@ const CarouselNext = React.forwardRef<
       className={cn(
         'absolute h-8 w-8 rounded-full disabled:opacity-1 disabled:text-gray-400 dark:disabled:text-gray-800',
         orientation === 'horizontal'
-          ? '-right-4 top-1/2 -translate-y-1/2'
+          ? '-end-4 top-1/2 -translate-y-1/2'
           : '-bottom-4 left-1/2 -translate-x-1/2 rotate-90',
         className,
       )}
@@ -240,7 +304,11 @@ const CarouselNext = React.forwardRef<
       onClick={scrollNext}
       {...props}
     >
-      <ArrowRight className="h-4 w-4" />
+      {orientation === 'horizontal' && direction === 'rtl' ? (
+        <ArrowLeft className="h-4 w-4" />
+      ) : (
+        <ArrowRight className="h-4 w-4" />
+      )}
       <span className="sr-only">Next slide</span>
     </Button>
   );
