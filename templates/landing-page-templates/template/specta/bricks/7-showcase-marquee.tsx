@@ -57,7 +57,7 @@ export default function Component() {
 
       <LandingMarquee
         animationDurationInSeconds={110}
-        animationDirection="left"
+        animationDirection="start"
       >
         <Image
           src="/static/images/backdrop-15.webp"

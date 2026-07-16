@@ -41,7 +41,7 @@ export default function Component() {
       }
       imageSrc="/static/images/backdrop-20.webp"
       imageAlt="Screenshot of the product"
-      imagePosition="right"
+      imagePosition="end"
       imagePerspective="none"
       withBackground
       variant="secondary"

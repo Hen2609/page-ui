@@ -22,7 +22,7 @@ export default function Component() {
       }
       imageSrc="/static/images/backdrop-5.webp"
       imageAlt="Craft Unique Solutions with Ease"
-      imagePosition="left"
+      imagePosition="start"
       imagePerspective="none"
       variant="secondary"
     />

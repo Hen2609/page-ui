@@ -40,7 +40,7 @@ export default function Component() {
         </>
       }
       videoSrc="https://cache.shipixen.com/features/4-deploy-to-vercel-with-1-click.mp4"
-      videoPosition="left"
+      videoPosition="start"
     />
   );
 }

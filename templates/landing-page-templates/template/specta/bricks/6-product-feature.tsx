@@ -51,7 +51,7 @@ export default function Component() {
       }
       imageSrc="/static/images/backdrop-24.webp"
       imageAlt="Screenshot of the product"
-      imagePosition="left"
+      imagePosition="start"
       imagePerspective="none"
       zoomOnHover={false}
       withBackground

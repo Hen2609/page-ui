@@ -133,11 +133,11 @@ export default function Component() {
         className="w-full py-12"
         opts={{ dragFree: true, dragThreshold: 0.5 }}
       >
-        <CarouselContent className="ml-0">
+        <CarouselContent className="ms-0">
           {exampleItems.map((item, index) => (
             <CarouselItem
               key={index}
-              className="md:basis-1/2 lg:basis-1/3 2xl:basis/1/5 3xl:basis-1/6 p-0 ml-1"
+              className="md:basis-1/2 lg:basis-1/3 2xl:basis/1/5 3xl:basis-1/6 p-0 ms-1"
             >
               <div className="w-full flex flex-col">
                 <Image
@@ -169,7 +169,7 @@ export default function Component() {
             </CarouselItem>
           ))}
 
-          <CarouselItem key="cta" className="pl-1 md:basis-1/2 lg:basis-1/3">
+          <CarouselItem key="cta" className="ps-1 md:basis-1/2 lg:basis-1/3">
             <div className="w-full h-full flex flex-col gap-2 items-center justify-center bg-secondary-500/5 rounded-xl">
               <Button
                 size="xl"
@@ -185,8 +185,8 @@ export default function Component() {
             </div>
           </CarouselItem>
         </CarouselContent>
-        <CarouselPrevious className="absolute left-4" />
-        <CarouselNext className="absolute right-4" />
+        <CarouselPrevious className="absolute start-4" />
+        <CarouselNext className="absolute end-4" />
       </Carousel>
     </>
   );
