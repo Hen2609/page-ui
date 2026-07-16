@@ -91,7 +91,7 @@ export const LandingFaqCollapsibleSection = ({
                   : '',
               )}
             >
-              <AccordionTrigger className="text-left">
+              <AccordionTrigger className="text-start">
                 {faqItem.question}
               </AccordionTrigger>
               <AccordionContent>{faqItem.answer}</AccordionContent>

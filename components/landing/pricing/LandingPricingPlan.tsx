@@ -62,17 +62,17 @@ export const LandingPricingPlan = ({
       {highlighted ? (
         <>
           <div
-            className="absolute pointer-events-none left-0 top-0 w-full h-full bg-primary-100/5"
+            className="absolute inset-0 pointer-events-none bg-primary-100/5"
             aria-hidden
           ></div>
 
           <div
-            className="absolute pointer-events-none left-0 top-0 w-full h-full bg-primary-100/30 dark:bg-primary-100/5 mix-blend-hard-light dark:mix-blend-soft-light"
+            className="absolute inset-0 pointer-events-none bg-primary-100/30 dark:bg-primary-100/5 mix-blend-hard-light dark:mix-blend-soft-light"
             aria-hidden
           ></div>
 
           <div
-            className="hidden lg:flex justify-center w-full h-full absolute left-0 -top-[45%] pointer-events-none"
+            className="hidden lg:flex justify-center h-full absolute inset-x-0 -top-[45%] pointer-events-none"
             aria-hidden
           >
             <GlowBg

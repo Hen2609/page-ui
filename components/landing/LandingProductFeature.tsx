@@ -46,14 +46,16 @@ export const LandingProductFeature = ({
   description?: string | React.ReactNode;
   descriptionComponent?: React.ReactNode;
   leadingComponent?: React.ReactNode;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   imageSrc?: string;
   imageAlt?: string;
-  imagePosition?: 'left' | 'right' | 'center';
+  imagePosition?: 'start' | 'end' | 'left' | 'right' | 'center';
   imagePerspective?:
     | 'none'
     | 'left'
     | 'right'
+    | 'start'
+    | 'end'
     | 'bottom'
     | 'bottom-lg'
     | 'paper';
@@ -71,7 +73,7 @@ export const LandingProductFeature = ({
 }) => {
   const isInContainer = inContainer || (!imagePosition && !imageShadow);
   const defaultImagePosition =
-    imagePosition !== undefined ? imagePosition : 'right';
+    imagePosition !== undefined ? imagePosition : 'end';
   const defaultImageShadow = imageShadow !== undefined ? imageShadow : 'hard';
   const effectiveImagePosition = isInContainer
     ? 'center'
@@ -114,7 +116,7 @@ export const LandingProductFeature = ({
           <GlowBg
             className={clsx(
               'w-full lg:w-1/2 h-auto z-0 dark:opacity-50',
-              imagePosition === 'center' ? 'top-5' : ' -top-1/3',
+              effectiveImagePosition === 'center' ? 'top-5' : ' -top-1/3',
               imagePerspective === 'paper' ? 'opacity-70' : 'opacity-100',
             )}
             variant={backgroundGlowVariant}
@@ -148,11 +150,19 @@ export const LandingProductFeature = ({
         <div
           className={clsx(
             'w-full flex flex-col gap-2 lg:gap-4',
-            effectiveImagePosition === 'left' &&
+            (effectiveImagePosition === 'left' ||
+              effectiveImagePosition === 'start') &&
               'lg:col-start-7 lg:row-start-1',
+            effectiveImagePosition === 'left' &&
+              'rtl:lg:col-start-auto rtl:lg:row-start-auto',
+            effectiveImagePosition === 'right' &&
+              'rtl:lg:col-start-7 rtl:lg:row-start-1',
             textPosition === 'center'
               ? 'md:max-w-lg xl:max-w-2xl items-center text-center'
-              : 'items-start col-span-12 lg:col-span-6',
+              : clsx(
+                  'items-start col-span-12 lg:col-span-6',
+                  textPosition === 'start' ? 'text-start' : 'text-left',
+                ),
             textClassName,
 
             // When inside a steps container
@@ -185,8 +195,8 @@ export const LandingProductFeature = ({
 
                   // When inside a steps container
                   '[.steps.list_&]:relative [.steps.list_&]:p-0 [.steps.list_&]:mt-0 [.steps.list_&]:rounded-md [.steps.list_&]:lg:col-span-6',
-                  '[.odd_&]:lg:-left-6',
-                  '[.even_&]:lg:-right-6',
+                  '[.odd_&]:lg:-start-6',
+                  '[.even_&]:lg:-end-6',
                 )}
               >
                 <Image
@@ -211,7 +221,9 @@ export const LandingProductFeature = ({
             ) : null}
 
             {effectiveImagePosition === 'left' ||
-            effectiveImagePosition === 'right' ? (
+            effectiveImagePosition === 'right' ||
+            effectiveImagePosition === 'start' ||
+            effectiveImagePosition === 'end' ? (
               <Image
                 className={clsx(
                   'relative w-full rounded-md lg:scale-90 col-span-12 lg:col-span-6',
@@ -221,8 +233,14 @@ export const LandingProductFeature = ({
                   effectiveImageShadow === 'hard' && 'hard-shadow',
                   effectiveImagePosition === 'left' && 'lg:-left-6',
                   effectiveImagePosition === 'right' && 'lg:-right-6',
+                  effectiveImagePosition === 'start' && 'lg:-start-6',
+                  effectiveImagePosition === 'end' && 'lg:-end-6',
                   imagePerspective === 'left' && 'lg:perspective-left',
                   imagePerspective === 'right' && 'lg:perspective-right',
+                  imagePerspective === 'start' &&
+                    'lg:perspective-left rtl:lg:perspective-right',
+                  imagePerspective === 'end' &&
+                    'lg:perspective-right rtl:lg:perspective-left',
                   imagePerspective === 'bottom' && 'lg:perspective-bottom',
                   imagePerspective === 'bottom-lg' &&
                     'lg:perspective-bottom-lg',

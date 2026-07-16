@@ -25,7 +25,7 @@ export const LandingPricingSection = ({
   titleComponent?: React.ReactNode;
   description?: string | React.ReactNode;
   descriptionComponent?: React.ReactNode;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   withBackground?: boolean;
   withBackgroundGlow?: boolean;
   variant?: 'primary' | 'secondary';
@@ -65,9 +65,11 @@ export const LandingPricingSection = ({
         <div
           className={clsx(
             'w-full flex flex-col gap-4',
-            textPosition === 'center'
-              ? 'md:max-w-lg xl:max-w-2xl items-center text-center'
-              : 'items-start',
+            textPosition === 'center' &&
+              'md:max-w-lg xl:max-w-2xl items-center text-center',
+            textPosition === 'start' && 'items-start text-start',
+            textPosition === 'left' &&
+              'items-start text-left rtl:items-end',
           )}
         >
           {titleComponent || (title && (
@@ -83,7 +85,7 @@ export const LandingPricingSection = ({
 
         <div
           className={clsx(
-            'isolate mt-12 grid mx-auto max-w-md grid-cols-1 gap-8 lg:mx-0 lg:max-w-none text-left',
+            'isolate mt-12 grid mx-auto max-w-md grid-cols-1 gap-8 lg:mx-0 lg:max-w-none text-start',
             columnNumber === 2 ? 'lg:grid-cols-2' : '',
             columnNumber === 3 ? 'lg:grid-cols-3' : '',
             columnNumber === 4 ? 'lg:grid-cols-4' : '',

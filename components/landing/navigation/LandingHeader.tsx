@@ -36,7 +36,7 @@ export const LandingHeader = ({
     <nav
       className={clsx(
         'flex items-center justify-between gap-6 p-4 w-full max-w-full container-narrow lg:rounded-lg',
-        fixed ? 'sticky top-4 left-auto right-auto z-50 backdrop-blur-xl' : '',
+        fixed ? 'sticky inset-x-auto top-4 z-50 backdrop-blur-xl' : '',
         fixed && !withBackground ? 'bg-white/50 dark:bg-black/20' : '',
         withBackground ? 'lg:m-4 justify-self-center' : '',
         withBackground && variant === 'primary'
@@ -70,11 +70,11 @@ export const LandingHeader = ({
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
             <Button variant="outline" className="px-3">
-              <MenuIcon className="h-6 w-6 mr-2" />
+              <MenuIcon className="h-6 w-6 me-2" />
               Menu
             </Button>
           </SheetTrigger>
-          <SheetContent side="right">
+          <SheetContent side="end">
             <nav className="flex flex-col gap-4 mt-8">{children}</nav>
           </SheetContent>
         </Sheet>

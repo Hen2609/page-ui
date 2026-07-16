@@ -60,7 +60,7 @@ export function LandingTeamSection({
   description?: string | React.ReactNode;
   descriptionComponent?: React.ReactNode;
   members?: TeamMember[];
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   withBackground?: boolean;
   withBackgroundGlow?: boolean;
   variant?: 'primary' | 'secondary';
@@ -104,9 +104,10 @@ export function LandingTeamSection({
         <div
           className={clsx(
             'w-full flex flex-col gap-4 mb-12',
-            textPosition === 'center'
-              ? 'items-center text-center'
-              : 'items-start',
+            textPosition === 'center' && 'items-center text-center',
+            textPosition === 'start' && 'items-start text-start',
+            textPosition === 'left' &&
+              'items-start text-left rtl:items-end',
           )}
         >
           {titleComponent || (title && (

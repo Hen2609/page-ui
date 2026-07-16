@@ -48,7 +48,7 @@ export const LandingProblemAgitator = ({
   descriptionComponent?: React.ReactNode;
   cliffhanger?: string | React.ReactNode;
   cliffhangerComponent?: React.ReactNode;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   withBackground?: boolean;
   withBackgroundGlow?: boolean;
   variant?: 'primary' | 'secondary';
@@ -142,9 +142,9 @@ export const LandingProblemAgitator = ({
           className={clsx(
             'relative w-full flex flex-col sm:items-center',
             `container-${containerType}`,
-            textPosition === 'center'
-              ? 'items-center text-center'
-              : 'items-start',
+            textPosition === 'center' && 'items-center text-center',
+            textPosition === 'start' && 'items-start text-start',
+            textPosition === 'left' && 'items-start text-left',
           )}
         >
           {titleComponent ||
@@ -175,7 +175,9 @@ export const LandingProblemAgitator = ({
         <div
           className={clsx(
             'mt-12 w-full flex justify-center items-center',
-            textPosition === 'center' ? 'text-center' : 'text-left',
+            textPosition === 'center' && 'text-center',
+            textPosition === 'start' && 'text-start',
+            textPosition === 'left' && 'text-left',
           )}
         >
           {cliffhangerComponent ? (

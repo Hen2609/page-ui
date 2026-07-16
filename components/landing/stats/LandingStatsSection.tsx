@@ -38,7 +38,7 @@ export function LandingStatsSection({
   columnsDesktop?: 2 | 3 | 4;
   columnsMobile?: 1 | 2;
   hasBorders?: boolean;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   children?: React.ReactNode;
 }) {
   return (
@@ -69,7 +69,9 @@ export function LandingStatsSection({
       <div
         className={clsx(
           'container-wide w-full px-6 flex flex-col relative',
-          textPosition === 'center' ? 'items-center' : 'items-start',
+          textPosition === 'center' && 'items-center',
+          textPosition === 'start' && 'items-start text-start',
+          textPosition === 'left' && 'items-start text-left rtl:items-end',
           innerClassName,
         )}
       >
@@ -77,9 +79,11 @@ export function LandingStatsSection({
           <div
             className={clsx(
               'flex flex-col gap-4 mb-12 p-6',
-              textPosition === 'center'
-                ? 'items-center text-center max-w-xl'
-                : 'items-start',
+              textPosition === 'center' &&
+                'items-center text-center max-w-xl',
+              textPosition === 'start' && 'items-start text-start',
+              textPosition === 'left' &&
+                'items-start text-left rtl:items-end',
             )}
           >
             {titleComponent || (title && (

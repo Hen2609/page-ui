@@ -29,7 +29,7 @@ export function LandingAboutSection({
   descriptionComponent?: React.ReactNode;
   imageSrc?: string;
   imageAlt?: string;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   withBackground?: boolean;
   withBackgroundGlow?: boolean;
   variant?: 'primary' | 'secondary';
@@ -70,9 +70,10 @@ export function LandingAboutSection({
           <div
             className={clsx(
               'flex flex-col gap-4',
-              textPosition === 'center'
-                ? 'items-center text-center'
-                : 'items-start',
+              textPosition === 'center' && 'items-center text-center',
+              textPosition === 'start' && 'items-start text-start',
+              textPosition === 'left' &&
+                'items-start text-left rtl:items-end',
             )}
           >
             {titleComponent || (title && (

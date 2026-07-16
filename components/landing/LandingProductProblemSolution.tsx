@@ -39,7 +39,7 @@ export function LandingProductProblemSolution({
   withBackground?: boolean;
   withBackgroundGlow?: boolean;
   backgroundGlowVariant?: 'primary' | 'secondary';
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
 }) {
   return (
     <section
@@ -67,9 +67,9 @@ export function LandingProductProblemSolution({
       <div
         className={clsx(
           'container-wide w-full px-6 flex flex-col relative',
-          textPosition === 'left'
-            ? 'items-start text-left'
-            : 'items-center text-center',
+          textPosition === 'center' && 'items-center text-center',
+          textPosition === 'start' && 'items-start text-start',
+          textPosition === 'left' && 'items-start text-left rtl:items-end',
         )}
       >
         {title || titleComponent || description || descriptionComponent ? (
@@ -98,7 +98,7 @@ export function LandingProductProblemSolution({
             <div
               className={clsx(
                 'flex flex-col bg-red-50 dark:bg-red-950 py-6 px-4 rounded-lg',
-                textPosition === 'left' ? 'px-6' : '',
+                textPosition !== 'center' ? 'px-6' : '',
               )}
             >
               {problemTitleComponent ||
@@ -112,7 +112,10 @@ export function LandingProductProblemSolution({
                 keyPoints={problems}
                 variant={variant}
                 icon={<XIcon className="text-red-500 relative top-0.5" />}
-                className="!mt-0 text-left"
+                className={clsx(
+                  '!mt-0',
+                  textPosition === 'start' ? 'text-start' : 'text-left',
+                )}
               />
             </div>
           ) : null}
@@ -121,7 +124,7 @@ export function LandingProductProblemSolution({
             <div
               className={clsx(
                 'flex flex-col bg-green-50 dark:bg-green-950 py-6 px-4 rounded-lg',
-                textPosition === 'left' ? 'px-6' : '',
+                textPosition !== 'center' ? 'px-6' : '',
               )}
             >
               {solutionTitleComponent ||
@@ -135,7 +138,10 @@ export function LandingProductProblemSolution({
                 keyPoints={solutions}
                 variant={variant}
                 icon={<CheckIcon className="text-green-500 relative top-0.5" />}
-                className="!mt-0 text-left"
+                className={clsx(
+                  '!mt-0',
+                  textPosition === 'start' ? 'text-start' : 'text-left',
+                )}
               />
             </div>
           ) : null}

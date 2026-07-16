@@ -50,10 +50,10 @@ export const LandingReadMoreWrapper = ({
         <>
           <div
             className={clsx(
-              'pointer-events-none z-20 absolute bottom-0 left-0 w-full h-2/5 bg-gradient-to-t from-gray-100 via-gray-100/40 dark:from-gray-950 dark:via-gray-950/60',
+              'pointer-events-none z-20 absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-gray-100 via-gray-100/40 dark:from-gray-950 dark:via-gray-950/60',
             )}
           />
-          <div className="z-20 absolute bottom-12 left-0 right-0 flex justify-center items-center">
+          <div className="z-20 absolute inset-x-0 bottom-12 flex justify-center items-center">
             <Button
               variant={variant}
               className="backdrop-blur-sm"

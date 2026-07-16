@@ -57,7 +57,7 @@ export const LandingProductFeatureKeyPoints = ({
             )}
           >
             <dt className="inline font-semibold text-gray-900 dark:text-gray-100">
-              <div className="inline-block h-5 w-5 mr-0.5">{iconWithProps}</div>{' '}
+              <div className="inline-block h-5 w-5 me-0.5">{iconWithProps}</div>{' '}
               {keyPoint.title}.
             </dt>{' '}
             {keyPoint.description ? (

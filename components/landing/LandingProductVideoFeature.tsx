@@ -47,10 +47,10 @@ export const LandingProductVideoFeature = ({
   description?: string | React.ReactNode;
   descriptionComponent?: React.ReactNode;
   leadingComponent?: React.ReactNode;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   videoSrc?: string;
   videoPoster?: string;
-  videoPosition?: 'left' | 'right' | 'center';
+  videoPosition?: 'start' | 'end' | 'left' | 'right' | 'center';
   videoMaxWidth?: string;
   autoPlay?: boolean;
   muted?: boolean;
@@ -68,7 +68,7 @@ export const LandingProductVideoFeature = ({
 }) => {
   const isInContainer = inContainer || !videoPosition;
   const defaultVideoPosition =
-    videoPosition !== undefined ? videoPosition : 'right';
+    videoPosition !== undefined ? videoPosition : 'end';
   const effectiveVideoPosition = isInContainer
     ? 'center'
     : defaultVideoPosition;
@@ -129,19 +129,27 @@ export const LandingProductVideoFeature = ({
         <div
           className={clsx(
             'w-full flex flex-col gap-2 lg:gap-4',
-            effectiveVideoPosition === 'left' &&
+            (effectiveVideoPosition === 'left' ||
+              effectiveVideoPosition === 'start') &&
               'lg:col-start-7 lg:row-start-1',
+            effectiveVideoPosition === 'left' &&
+              'rtl:lg:col-start-auto rtl:lg:row-start-auto',
+            effectiveVideoPosition === 'right' &&
+              'rtl:lg:col-start-7 rtl:lg:row-start-1',
             textPosition === 'center'
               ? 'md:max-w-lg xl:max-w-2xl items-center text-center'
-              : 'items-start lg:col-span-6',
+              : clsx(
+                  'items-start lg:col-span-6',
+                  textPosition === 'start' ? 'text-start' : 'text-left',
+                ),
             textClassName,
 
             // When inside a steps container
             '[.steps_&]:p-6 [.steps.sgrid_&]:lg:py-6',
             '[.steps.sgrid_&]:pt-0',
             '[.steps.list_&]:pb-0',
-            '[.odd_&]:lg:col-start-7 [.odd_&]:lg:row-start-1 [.odd_&]:lg:pr-12',
-            '[.even_&]:lg:pl-12',
+            '[.odd_&]:lg:col-start-7 [.odd_&]:lg:row-start-1 [.odd_&]:lg:pe-12',
+            '[.even_&]:lg:ps-12',
           )}
         >
           {leadingComponent}
@@ -198,7 +206,9 @@ export const LandingProductVideoFeature = ({
             ) : null}
 
             {effectiveVideoPosition === 'left' ||
-            effectiveVideoPosition === 'right' ? (
+            effectiveVideoPosition === 'right' ||
+            effectiveVideoPosition === 'start' ||
+            effectiveVideoPosition === 'end' ? (
               <VideoPlayer
                 className={clsx(
                   'w-full rounded-md lg:col-span-6',

@@ -109,7 +109,7 @@ export const LandingFooter = ({
           />
 
           <div className="py-8 px-2 flex flex-col items-center">
-            <div className="w-full text-center lg:flex lg:justify-center p-4 mb-2 space-x-2 text-sm text-gray-500 dark:text-gray-400">
+            <div className="w-full text-center lg:flex lg:justify-center p-4 mb-2 gap-2 text-sm text-gray-500 dark:text-gray-400">
               {footnote}
             </div>
           </div>

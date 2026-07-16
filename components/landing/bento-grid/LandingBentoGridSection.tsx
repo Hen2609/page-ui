@@ -15,7 +15,7 @@ export interface LandingBentoGridSectionProps {
   withBackgroundGlow?: boolean;
   backgroundGlowVariant?: 'primary' | 'secondary';
   variant?: 'default' | 'primary' | 'secondary';
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
 }
 
 /**
@@ -69,9 +69,9 @@ export function LandingBentoGridSection({
       <div
         className={clsx(
           'container-wide w-full px-6 flex flex-col relative',
-          textPosition === 'center'
-            ? 'items-center text-center'
-            : 'items-start text-left',
+          textPosition === 'center' && 'items-center text-center',
+          textPosition === 'start' && 'items-start text-start',
+          textPosition === 'left' && 'items-start text-left rtl:items-end',
         )}
       >
         {titleComponent ||

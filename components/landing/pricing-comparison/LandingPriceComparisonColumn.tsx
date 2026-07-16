@@ -40,7 +40,7 @@ export const LandingPriceComparisonColumn = ({
       className={clsx(
         'flex flex-col min-w-0 relative',
         featured
-          ? 'z-20 border border-gray-100/50 dark:border-gray-800/50 justify-center -ml-1 -mt-6 h-[calc(100%+3rem)] w-[calc(100%+1rem)] shadow-2xl rounded-lg bg-white dark:bg-black'
+          ? 'z-20 border border-gray-100/50 dark:border-gray-800/50 justify-center -ms-1 -mt-6 h-[calc(100%+3rem)] w-[calc(100%+1rem)] shadow-2xl rounded-lg bg-white dark:bg-black'
           : 'bg-gray-50 dark:bg-gray-950',
         variant === 'primary'
           ? 'shadow-primary-900/20 dark:shadow-primary-100/10'

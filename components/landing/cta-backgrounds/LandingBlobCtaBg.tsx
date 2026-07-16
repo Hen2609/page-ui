@@ -12,7 +12,14 @@ export const LandingBlobCtaBg = ({
 }: {
   className?: string;
   variant?: 'default' | 'primary' | 'secondary';
-  blobPosition?: 'left' | 'right' | 'center' | 'top' | 'bottom';
+  blobPosition?:
+    | 'start'
+    | 'end'
+    | 'left'
+    | 'right'
+    | 'center'
+    | 'top'
+    | 'bottom';
   primarySize?: number;
   secondarySize?: number;
   tertiarySize?: number;
@@ -34,6 +41,10 @@ export const LandingBlobCtaBg = ({
         return 'top-1/2 left-0 transform -translate-y-1/2';
       case 'right':
         return 'top-1/2 right-0 transform -translate-y-1/2';
+      case 'start':
+        return 'top-1/2 start-0 transform -translate-y-1/2';
+      case 'end':
+        return 'top-1/2 end-0 transform -translate-y-1/2';
       case 'top':
         return 'top-0 left-1/2 transform -translate-x-1/2';
       case 'bottom':

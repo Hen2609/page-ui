@@ -30,7 +30,7 @@ export const LandingBlogList = ({
   withBackground?: boolean;
   withBackgroundGlow?: boolean;
   backgroundGlowVariant?: 'primary' | 'secondary';
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   display?: 'grid' | 'list';
 }) => {
   return (
@@ -70,9 +70,10 @@ export const LandingBlogList = ({
           <div
             className={clsx(
               'w-full flex flex-col gap-4 mb-8',
-              textPosition === 'center'
-                ? 'items-center text-center'
-                : 'items-start text-left',
+              textPosition === 'center' && 'items-center text-center',
+              textPosition === 'start' && 'items-start text-start',
+              textPosition === 'left' &&
+                'items-start text-left rtl:items-end',
             )}
           >
             {title ? (

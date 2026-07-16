@@ -72,12 +72,12 @@ export function LandingProductCard({
       {/* Content section */}
       <div className="flex-1 flex flex-col justify-between gap-4 px-4 pb-4">
         {topComponent && (
-          <div className="absolute left-0 top-2 w-full flex items center justify-center">
+          <div className="absolute inset-x-0 top-2 flex items center justify-center">
             {topComponent}
           </div>
         )}
 
-        <div className="text-left space-y-2">
+        <div className="text-start space-y-2">
           {titleComponent || (
             <h3
               className={clsx(

@@ -57,11 +57,11 @@ export const LandingSocialProof = ({
             className={clsx(
               'relative',
               !disableAnimation
-                ? 'md:group-hover/proof:-ml-0.5 transition-all duration-300'
+                ? 'md:group-hover/proof:-ms-0.5 transition-all duration-300'
                 : '',
-              index === 1 || index === 2 ? `-ml-4` : '',
-              index === 3 ? `-ml-5` : '',
-              index > 3 ? `-ml-6` : '',
+              index === 1 || index === 2 ? `-ms-4` : '',
+              index === 3 ? `-ms-5` : '',
+              index > 3 ? `-ms-6` : '',
             )}
           />
         ))}
@@ -69,11 +69,11 @@ export const LandingSocialProof = ({
         <div
           className={clsx(
             !disableAnimation
-              ? 'md:group-hover/proof:-ml-0.5 transition-all duration-300'
+              ? 'md:group-hover/proof:-ms-0.5 transition-all duration-300'
               : '',
             size === 'small' || size === 'medium' ? 'h-9 w-9 text-xs' : '',
             size === 'large' ? 'h-12 w-12 text-xs' : '',
-            'relative flex items-center justify-center rounded-full border-2 border-solid border-primary-100 -ml-5 bg-primary-100 text-gray-900 dark:text-gray-900',
+            'relative flex items-center justify-center rounded-full border-2 border-solid border-primary-100 -ms-5 bg-primary-100 text-gray-900 dark:text-gray-900',
           )}
         >
           {numberText}+

@@ -26,7 +26,7 @@ export const LandingShowcase = ({
   titleComponent?: React.ReactNode;
   description?: string | React.ReactNode;
   descriptionComponent?: React.ReactNode;
-  textPosition?: 'left' | 'right' | 'center';
+  textPosition?: 'start' | 'end' | 'left' | 'right' | 'center';
   withBackground?: boolean;
   withBackgroundGlow?: boolean;
   variant?: 'primary' | 'secondary';
@@ -56,7 +56,11 @@ export const LandingShowcase = ({
         <div
           className={clsx(
             'flex flex-col gap-4',
-            textPosition === 'right' && 'order-2 lg:order-1',
+            textPosition === 'end' && 'order-2 lg:order-1',
+            textPosition === 'left' &&
+              'rtl:order-2 rtl:lg:order-1',
+            textPosition === 'right' &&
+              'order-2 lg:order-1 rtl:order-none rtl:lg:order-none',
             textPosition === 'center' && 'items-center text-center',
           )}
         >

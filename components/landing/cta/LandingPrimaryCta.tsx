@@ -44,7 +44,7 @@ const LandingPrimaryCtaContent = ({
 }: {
   className?: string;
   childrenClassName?: string;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   title?: string | React.ReactNode;
   titleComponent?: React.ReactNode;
   description?: string | React.ReactNode;
@@ -56,9 +56,10 @@ const LandingPrimaryCtaContent = ({
     <div
       className={clsx(
         'flex flex-col gap-4',
-        textPosition === 'center'
-          ? 'items-center text-center'
-          : 'justify-center',
+        textPosition === 'center' && 'items-center text-center',
+        textPosition === 'start' && 'items-start text-start justify-center',
+        textPosition === 'left' &&
+          'items-start text-left rtl:items-end justify-center',
         className,
       )}
     >
@@ -79,7 +80,9 @@ const LandingPrimaryCtaContent = ({
       <div
         className={clsx(
           'flex flex-wrap gap-4 mt-2',
-          textPosition === 'center' ? 'justify-center' : 'justify-start',
+          textPosition === 'center' && 'justify-center',
+          textPosition === 'start' && 'justify-start',
+          textPosition === 'left' && 'justify-start rtl:justify-end',
           childrenClassName,
         )}
       >
@@ -108,7 +111,7 @@ export const LandingPrimaryImageCtaSection = ({
   textPosition = 'left',
   imageSrc,
   imageAlt = '',
-  imagePosition = 'right',
+  imagePosition = 'end',
   imagePerspective = 'none',
   imageShadow = 'hard',
   minHeight = 350,
@@ -128,14 +131,16 @@ export const LandingPrimaryImageCtaSection = ({
   descriptionComponent?: React.ReactNode;
   leadingComponent?: React.ReactNode;
   footerComponent?: React.ReactNode;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   imageSrc?: string;
   imageAlt?: string;
-  imagePosition?: 'left' | 'right' | 'center';
+  imagePosition?: 'start' | 'end' | 'left' | 'right' | 'center';
   imagePerspective?:
     | 'none'
     | 'left'
     | 'right'
+    | 'start'
+    | 'end'
     | 'bottom'
     | 'bottom-lg'
     | 'paper';
@@ -197,7 +202,9 @@ export const LandingPrimaryImageCtaSection = ({
           imagePosition === 'center'
             ? 'flex flex-col container-narrow'
             : 'grid lg:grid-cols-2 max-w-full container-wide items-center',
-          textPosition === 'center' ? 'items-center' : 'items-start',
+          textPosition === 'center' && 'items-center',
+          textPosition === 'start' && 'items-start',
+          textPosition === 'left' && 'items-start rtl:items-end',
           innerClassName,
         )}
         style={{
@@ -207,7 +214,12 @@ export const LandingPrimaryImageCtaSection = ({
         <LandingPrimaryCtaContent
           className={clsx(
             'relative z-10',
-            imagePosition === 'left' && 'lg:col-start-2 lg:row-start-1',
+            (imagePosition === 'left' || imagePosition === 'start') &&
+              'lg:col-start-2 lg:row-start-1',
+            imagePosition === 'left' &&
+              'rtl:lg:col-start-auto rtl:lg:row-start-auto',
+            imagePosition === 'right' &&
+              'rtl:lg:col-start-2 rtl:lg:row-start-1',
           )}
           title={title}
           titleComponent={titleComponent}
@@ -237,7 +249,10 @@ export const LandingPrimaryImageCtaSection = ({
               </section>
             ) : null}
 
-            {imagePosition === 'left' || imagePosition === 'right' ? (
+            {imagePosition === 'left' ||
+            imagePosition === 'right' ||
+            imagePosition === 'start' ||
+            imagePosition === 'end' ? (
               <Image
                 className={clsx(
                   'w-full rounded-md relative z-10',
@@ -245,11 +260,17 @@ export const LandingPrimaryImageCtaSection = ({
                   imageShadow === 'hard' && 'hard-shadow',
                   imagePerspective === 'left' && 'lg:perspective-left',
                   imagePerspective === 'right' && 'lg:perspective-right',
+                  imagePerspective === 'start' &&
+                    'lg:perspective-left rtl:lg:perspective-right',
+                  imagePerspective === 'end' &&
+                    'lg:perspective-right rtl:lg:perspective-left',
                   imagePerspective === 'bottom' && 'lg:perspective-bottom',
                   imagePerspective === 'bottom-lg' &&
                     'lg:perspective-bottom-lg',
                   imagePerspective === 'paper' &&
-                    'lg:ml-[7%] lg:perspective-paper',
+                    (imagePosition === 'start' || imagePosition === 'end'
+                      ? 'lg:ms-[7%] lg:perspective-paper'
+                      : 'lg:ml-[7%] lg:perspective-paper'),
                   imagePerspective === 'none' ? 'my-4' : 'my-8',
                 )}
                 alt={imageAlt}
@@ -286,7 +307,7 @@ export const LandingPrimaryVideoCtaSection = ({
   textPosition = 'left',
   videoSrc,
   videoPoster,
-  videoPosition = 'right',
+  videoPosition = 'end',
   videoMaxWidth = 'none',
   videoShadow = 'hard',
   muted = true,
@@ -310,10 +331,10 @@ export const LandingPrimaryVideoCtaSection = ({
   descriptionComponent?: React.ReactNode;
   leadingComponent?: React.ReactNode;
   footerComponent?: React.ReactNode;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   videoSrc?: string;
   videoPoster?: string;
-  videoPosition?: 'left' | 'right' | 'center';
+  videoPosition?: 'start' | 'end' | 'left' | 'right' | 'center';
   videoMaxWidth?: string;
   videoShadow?: 'none' | 'soft' | 'hard';
   muted?: boolean;
@@ -361,7 +382,9 @@ export const LandingPrimaryVideoCtaSection = ({
           videoPosition === 'center'
             ? 'container-narrow'
             : 'max-w-full container-wide grid lg:grid-cols-2 items-center',
-          textPosition === 'center' ? 'items-center' : 'items-start',
+          textPosition === 'center' && 'items-center',
+          textPosition === 'start' && 'items-start',
+          textPosition === 'left' && 'items-start rtl:items-end',
           innerClassName,
         )}
         style={{
@@ -371,7 +394,12 @@ export const LandingPrimaryVideoCtaSection = ({
         <LandingPrimaryCtaContent
           className={clsx(
             'relative z-10',
-            videoPosition === 'left' && 'lg:col-start-2 lg:row-start-1',
+            (videoPosition === 'left' || videoPosition === 'start') &&
+              'lg:col-start-2 lg:row-start-1',
+            videoPosition === 'left' &&
+              'rtl:lg:col-start-auto rtl:lg:row-start-auto',
+            videoPosition === 'right' &&
+              'rtl:lg:col-start-2 rtl:lg:row-start-1',
           )}
           title={title}
           titleComponent={titleComponent}
@@ -417,7 +445,10 @@ export const LandingPrimaryVideoCtaSection = ({
               </section>
             ) : null}
 
-            {videoPosition === 'left' || videoPosition === 'right' ? (
+            {videoPosition === 'left' ||
+            videoPosition === 'right' ||
+            videoPosition === 'start' ||
+            videoPosition === 'end' ? (
               <VideoPlayer
                 className={clsx(
                   'w-full rounded-md overflow-hidden',
@@ -476,7 +507,7 @@ export const LandingPrimaryTextCtaSection = ({
   descriptionComponent?: React.ReactNode;
   leadingComponent?: React.ReactNode;
   footerComponent?: React.ReactNode;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   withBackground?: boolean;
   withBackgroundGlow?: boolean;
   variant?: 'primary' | 'secondary';
@@ -528,13 +559,17 @@ export const LandingPrimaryTextCtaSection = ({
           textPosition === 'center'
             ? 'container-narrow'
             : 'max-w-full container-wide',
-          textPosition === 'center' ? 'items-center' : 'items-start',
+          textPosition === 'center' && 'items-center',
+          textPosition === 'start' && 'items-start',
+          textPosition === 'left' && 'items-start rtl:items-end',
           innerClassName,
         )}
       >
         <LandingPrimaryCtaContent
           className={clsx(
-            textPosition === 'center' ? 'items-center' : 'items-start',
+            textPosition === 'center' && 'items-center',
+            textPosition === 'start' && 'items-start',
+            textPosition === 'left' && 'items-start rtl:items-end',
           )}
           childrenClassName={clsx(
             textPosition === 'center' ? 'items-center' : '',

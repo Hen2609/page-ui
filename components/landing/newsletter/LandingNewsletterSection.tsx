@@ -40,7 +40,7 @@ export const LandingNewsletterSection = ({
   buttonLabel?: string;
   placeholderLabel?: string;
   inputLabel?: string;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   minHeight?: number;
   withBackground?: boolean;
   withBackgroundGlow?: boolean;
@@ -87,9 +87,11 @@ export const LandingNewsletterSection = ({
         <div
           className={clsx(
             'flex flex-col gap-4',
-            textPosition === 'center'
-              ? 'md:max-w-lg xl:max-w-2xl items-center text-center'
-              : 'items-start',
+            textPosition === 'center' &&
+              'md:max-w-lg xl:max-w-2xl items-center text-center',
+            textPosition === 'start' && 'items-start text-start',
+            textPosition === 'left' &&
+              'items-start text-left rtl:items-end',
           )}
         >
           {withAvatars ? (
@@ -108,7 +110,7 @@ export const LandingNewsletterSection = ({
                 width={200}
                 height={200}
                 className={clsx(
-                  'w-16 h-16 shrink-0 rounded-full rotate-12 -ml-6',
+                  'w-16 h-16 shrink-0 rounded-full rotate-12 -ms-6',
                   variant === 'primary' ? 'border-2 border-primary-500' : '',
                   variant === 'secondary'
                     ? 'border-2 border-secondary-500'
@@ -122,7 +124,7 @@ export const LandingNewsletterSection = ({
                 width={200}
                 height={200}
                 className={clsx(
-                  'w-20 h-20 shrink-0 rounded-full relative z-10 -ml-4',
+                  'w-20 h-20 shrink-0 rounded-full relative z-10 -ms-4',
                   variant === 'primary' ? 'border-2 border-primary-500' : '',
                   variant === 'secondary'
                     ? 'border-2 border-secondary-500'
@@ -136,7 +138,7 @@ export const LandingNewsletterSection = ({
                 width={200}
                 height={200}
                 className={clsx(
-                  'w-16 h-16 shrink-0 rounded-full -rotate-12 -ml-4',
+                  'w-16 h-16 shrink-0 rounded-full -rotate-12 -ms-4',
                   variant === 'primary' ? 'border-2 border-primary-500' : '',
                   variant === 'secondary'
                     ? 'border-2 border-secondary-500'
@@ -149,7 +151,7 @@ export const LandingNewsletterSection = ({
                 alt="Person 5"
                 width={200}
                 height={200}
-                className="w-14 h-14 shrink-0 rounded-full -ml-4"
+                className="w-14 h-14 shrink-0 rounded-full -ms-4"
               />
             </div>
           ) : null}

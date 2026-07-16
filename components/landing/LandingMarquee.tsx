@@ -20,7 +20,7 @@ export const LandingMarquee = ({
   children?: React.ReactNode;
   withBackground?: boolean;
   animationDurationInSeconds?: number;
-  animationDirection?: 'left' | 'right';
+  animationDirection?: 'start' | 'end' | 'left' | 'right';
   variant?: 'primary' | 'secondary';
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -70,7 +70,11 @@ export const LandingMarquee = ({
       <div
         className={clsx(
           'flex animate-marquee',
-          animationDirection === 'left' ? 'direction-reverse' : '',
+          animationDirection === 'right' && '[animation-direction:reverse]',
+          animationDirection === 'start' &&
+            'rtl:[animation-direction:reverse]',
+          animationDirection === 'end' &&
+            '[animation-direction:reverse] rtl:[animation-direction:normal]',
           innerClassName,
         )}
         style={{

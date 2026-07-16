@@ -29,7 +29,7 @@ export const LandingPriceComparisonSection = ({
   titleComponent?: React.ReactNode;
   description?: string | React.ReactNode;
   descriptionComponent?: React.ReactNode;
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   withBackground?: boolean;
   withBackgroundGlow?: boolean;
   variant?: 'primary' | 'secondary';
@@ -90,9 +90,11 @@ export const LandingPriceComparisonSection = ({
         <div
           className={clsx(
             'w-full flex flex-col gap-4',
-            textPosition === 'center'
-              ? 'md:max-w-lg xl:max-w-2xl items-center text-center'
-              : 'items-start',
+            textPosition === 'center' &&
+              'md:max-w-lg xl:max-w-2xl items-center text-center',
+            textPosition === 'start' && 'items-start text-start',
+            textPosition === 'left' &&
+              'items-start text-left rtl:items-end',
           )}
         >
           {titleComponent ||

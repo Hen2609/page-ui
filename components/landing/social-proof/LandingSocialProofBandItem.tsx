@@ -54,7 +54,7 @@ export const LandingSocialProofBandItem = ({
       return (
         <LandingRating
           size="small"
-          className={clsx('mr-1.5', graphicClassName)}
+          className={clsx('me-1.5', graphicClassName)}
         />
       );
     }
@@ -63,7 +63,7 @@ export const LandingSocialProofBandItem = ({
       const { Icon, color } =
         GRAPHIC_CONFIG[graphic as keyof typeof GRAPHIC_CONFIG];
       return (
-        <Icon className={clsx('w-4 h-4 mr-1.5', color, graphicClassName)} />
+        <Icon className={clsx('w-4 h-4 me-1.5', color, graphicClassName)} />
       );
     }
 

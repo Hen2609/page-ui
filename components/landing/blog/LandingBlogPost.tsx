@@ -31,7 +31,7 @@ export const LandingBlogPost = ({
   className?: string;
   innerClassName?: string;
   post: BlogPost;
-  imagePosition?: 'left' | 'center' | 'right';
+  imagePosition?: 'start' | 'end' | 'left' | 'center' | 'right';
 }) => {
   const {
     path,
@@ -47,17 +47,20 @@ export const LandingBlogPost = ({
   } = post;
   const firstImage = images?.[0];
 
-  const isHorizontalLayout = imagePosition
-    ? imagePosition === 'left' || imagePosition === 'right'
-    : true; // Use imagePosition prop if provided, otherwise use data attributes to control the layout. Default to horizontal when no prop (data attributes will override)
+  const effectiveImagePosition = imagePosition || 'end';
+  const isHorizontalLayout = effectiveImagePosition !== 'center';
 
   return (
     <div
       className={clsx(
         'flex group/post bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-800',
-        imagePosition &&
-          (isHorizontalLayout ? 'flex-col-reverse md:flex-row' : 'flex-col'),
-        !imagePosition && 'flex-col-reverse md:flex-row',
+        isHorizontalLayout ? 'flex-col' : 'flex-col',
+        effectiveImagePosition === 'start' && 'md:flex-row',
+        effectiveImagePosition === 'end' && 'md:flex-row-reverse',
+        effectiveImagePosition === 'left' &&
+          'md:flex-row rtl:md:flex-row-reverse',
+        effectiveImagePosition === 'right' &&
+          'md:flex-row-reverse rtl:md:flex-row',
 
         // When inside a list container
         '[.list_&]:!p-0 [.list_&]:rounded-xl',
@@ -70,11 +73,8 @@ export const LandingBlogPost = ({
         <div
           className={clsx(
             'relative overflow-hidden',
-            imagePosition === 'center' && 'w-full h-48',
-            imagePosition === 'left' && 'w-full h-40 md:w-1/3 md:h-auto',
-            imagePosition === 'right' &&
-              'w-full h-40 md:w-1/3 md:h-auto order-last',
-            !imagePosition && 'w-full h-40 md:w-1/3 md:h-auto order-last',
+            effectiveImagePosition === 'center' && 'w-full h-48',
+            isHorizontalLayout && 'w-full h-40 md:w-1/3 md:h-auto',
 
             // When inside a grid container
             !imagePosition &&
@@ -101,7 +101,7 @@ export const LandingBlogPost = ({
       >
         <Link
           href={path || `${basePath}/${slug}`}
-          className="absolute w-full h-full top-0 left-0 opacity-0"
+          className="absolute inset-0 opacity-0"
         >
           Open post
         </Link>

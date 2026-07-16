@@ -32,7 +32,7 @@ export function LandingVisionMissionSection({
   withBackground?: boolean;
   withBackgroundGlow?: boolean;
   backgroundGlowVariant?: 'primary' | 'secondary';
-  textPosition?: 'center' | 'left';
+  textPosition?: 'center' | 'start' | 'left';
   children?: React.ReactNode;
 }) {
   return (
@@ -63,7 +63,9 @@ export function LandingVisionMissionSection({
       <div
         className={clsx(
           'container-wide w-full p-6 flex flex-col relative',
-          textPosition === 'center' ? 'items-center' : 'items-start',
+          textPosition === 'center' && 'items-center',
+          textPosition === 'start' && 'items-start text-start',
+          textPosition === 'left' && 'items-start text-left rtl:items-end',
           innerClassName,
         )}
       >
@@ -71,9 +73,10 @@ export function LandingVisionMissionSection({
           <div
             className={clsx(
               'flex flex-col gap-4 lg:col-span-1',
-              textPosition === 'center'
-                ? 'items-center text-center'
-                : 'items-start',
+              textPosition === 'center' && 'items-center text-center',
+              textPosition === 'start' && 'items-start text-start',
+              textPosition === 'left' &&
+                'items-start text-left rtl:items-end',
             )}
           >
             {titleComponent || (title && (

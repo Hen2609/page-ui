@@ -37,12 +37,12 @@ export const LandingRating = ({
               index + 1 === Math.ceil(rating) ? (
                 <div className="relative" key={index}>
                   <StarIcon
-                    className="absolute top-0 left-0 w-full h-full text-gray-300 fill-gray-300"
+                    className="absolute inset-0 text-gray-300 fill-gray-300"
                     aria-hidden="true"
                   />
 
                   <StarHalfIcon
-                    className="relative z-10 w-full h-full text-yellow-400 fill-yellow-400"
+                    className="relative z-10 w-full h-full text-yellow-400 fill-yellow-400 rtl:scale-x-[-1]"
                     aria-hidden="true"
                   />
                 </div>
