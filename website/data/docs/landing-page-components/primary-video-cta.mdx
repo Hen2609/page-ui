@@ -959,10 +959,10 @@ import { LandingLeadingPill } from '@/components/landing/leading/LandingLeadingP
 | **descriptionComponent** <Tippy>Custom component for the description</Tippy> | `React.ReactNode` | No | - |
 | **videoSrc** <Tippy>URL to the video file</Tippy> | `string` | No | - |
 | **videoPoster** <Tippy>URL to the poster image shown before video plays</Tippy> | `string` | No | - |
-| **videoPosition** <Tippy>Position of the video relative to text content</Tippy> | `'left' \| 'right' \| 'center'` | No | `'right'` |
+| **videoPosition** <Tippy>Video placement. `start`/`end` mirror in RTL; `left`/`right` remain physical.</Tippy> | `'start' \| 'end' \| 'left' \| 'right' \| 'center'` | No | `'end'` |
 | **videoMaxWidth** <Tippy>Maximum width constraint for the video</Tippy> | `string` | No | `'none'` |
 | **videoShadow** <Tippy>Shadow style for the video container</Tippy> | `'none' \| 'soft' \| 'hard'` | No | `'hard'` |
-| **textPosition** <Tippy>Text alignment within the section</Tippy> | `'center' \| 'left'` | No | `'left'` |
+| **textPosition** <Tippy>Text alignment. `start` follows the writing direction; `left` stays physically left.</Tippy> | `'center' \| 'start' \| 'left'` | No | `'left'` |
 | **muted** <Tippy>Whether the video should be muted</Tippy> | `boolean` | No | `true` |
 | **autoPlay** <Tippy>Whether the video should auto-play</Tippy> | `boolean` | No | `false` |
 | **controls** <Tippy>Whether to show video controls</Tippy> | `boolean` | No | `false` |

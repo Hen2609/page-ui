@@ -18,10 +18,12 @@ export const ComponentExample = ({
   className,
   children,
   previewComponent,
+  dir = 'ltr',
 }: {
   className?: string;
   children: React.ReactNode;
   previewComponent: React.ReactNode;
+  dir?: 'ltr' | 'rtl';
 }) => {
   return (
     <Tabs defaultValue="preview">
@@ -39,7 +41,7 @@ export const ComponentExample = ({
         className="preview mt-0 w-full border-2 border-gray-200 border-opacity-60 dark:border-gray-900 border-t-none rounded-b-md overflow-hidden"
       >
         <Card className="rounded-none border-none shadow-none w-full">
-          <CardContent className={cn('p-0 not-prose', fontSans)}>
+          <CardContent className={cn('p-0 not-prose', fontSans)} dir={dir}>
             {previewComponent}
           </CardContent>
         </Card>

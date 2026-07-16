@@ -395,6 +395,35 @@ import { LandingHeaderMenuItem } from '@/components/landing/LandingHeaderMenuIte
 
 </ComponentExample>
 
+### Right-to-left navigation
+
+Set `dir="rtl"` on a document or containing region. The menu order, spacing, and mobile sheet then follow the inherited writing direction.
+
+<ComponentExample
+  dir="rtl"
+  previewComponent={
+    <LandingHeader withBackground>
+      <LandingHeaderMenuItem href="#" label="الرئيسية" />
+      <LandingHeaderMenuItem href="#" label="الأسعار" />
+      <LandingHeaderMenuItem href="#" label="المقالات" />
+      <LandingHeaderMenuItem href="#" label="تسجيل الدخول" type="button" />
+    </LandingHeader>
+  }
+>
+
+```jsx
+<div dir="rtl">
+  <LandingHeader withBackground>
+    <LandingHeaderMenuItem href="#" label="الرئيسية" />
+    <LandingHeaderMenuItem href="#" label="الأسعار" />
+    <LandingHeaderMenuItem href="#" label="المقالات" />
+    <LandingHeaderMenuItem href="#" label="تسجيل الدخول" type="button" />
+  </LandingHeader>
+</div>
+```
+
+</ComponentExample>
+
 ## API Reference
 
 | Prop Name | Prop Type | Required | Default |

@@ -39,6 +39,23 @@ To add components to your codebase, [install Page UI](/docs/installation#main), 
   }
 />
 
+## Right-to-left support
+
+Page UI components inherit the native HTML writing direction. Set `dir="rtl"` on the document for an RTL application, or on a containing region when only part of a page is RTL:
+
+```jsx
+<html lang="ar" dir="rtl">
+  <body>{children}</body>
+</html>
+```
+
+Directional component props distinguish logical and physical placement:
+
+- `start` and `end` follow the writing direction. In LTR they map to left and right; in RTL they map to right and left.
+- `left` and `right` always mean the physical sides, preserving existing behavior.
+
+Prefer `start` and `end` for reading-order layouts. Use physical values only when artwork must stay pinned to a specific side. Carousels inherit `dir` (or accept it explicitly), including drag behavior, controls, and horizontal arrow keys. Marquees likewise accept logical `animationDirection="start"` or `"end"` values.
+
 ## Motivation
 
 Designing and building landing pages that look good and convert well is hard business.<br/>

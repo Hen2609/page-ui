@@ -458,7 +458,7 @@ import { LandingBlogPost } from '@/components/landing/blog/LandingBlogPost';
 | Prop Name | Prop Type | Required | Default |
 | --- | --- | ----- | ---- |
 | **post** <Tippy>Blog post object with post details</Tippy> | `BlogPost` | Yes | - |
-| **imagePosition** <Tippy>Controls the layout of the post image. When not provided, automatically adapts based on parent context (grid=center, list=right)</Tippy> | `'left' \| 'center' \| 'right'` | No | - |
+| **imagePosition** <Tippy>Controls the post image layout. `start`/`end` mirror in RTL; `left`/`right` stay physical. The default is logical `end`, with grid context placing it first.</Tippy> | `'start' \| 'end' \| 'left' \| 'center' \| 'right'` | No | `'end'` |
 
 
 ```ts
@@ -481,7 +481,7 @@ export interface BlogPost {
 
 When using `LandingBlogPost` inside a `LandingBlogList` component, the styling and layout automatically adapt based on the parent's configuration:
 
-- **Automatic image positioning**: Images are positioned at the top for grid layout, on the right for list layout
+- **Automatic image positioning**: Images are positioned at the top for grid layout and at logical `end` for list layout
 - **Container styling**: Padding, spacing, and borders are automatically adjusted when used within a section
 - **Priority logic**: Explicit `imagePosition` props take precedence over automatic positioning
 
